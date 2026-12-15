@@ -1,0 +1,23 @@
+# 로컬 측정 정보와 사용자별 복구 파일은 공개하지 않음
+backup/
+logs/
+private/
+*.reg
+*.bin
+*.json
+*.log
+*.csv
+*.txt
+*.exe
+*.dll
+*.zip
+*.inf
+*.cat
+*.xml
+*.pdb
+*.etl
+*.dmp
+.vs/
+obj/
+bin/
+.env*
