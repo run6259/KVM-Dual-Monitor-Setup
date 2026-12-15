@@ -13,7 +13,7 @@
 ```powershell
 .\Build.ps1
 .\Layout.exe status
-.\Snapshot.ps1 physical
+.\setup\Snapshot.ps1 physical
 ```
 
 실제 모니터 두 대만 활성 상태여야 합니다. physical.bin은 해당 PC의 경로와 타이밍을 포함합니다. 다른 컴퓨터로 복사하지 마세요.
@@ -27,8 +27,8 @@
 - 물리 화면 배치와 모드를 유지한 상태로 다음을 실행합니다. 별도의 재부팅이 필요했다면 물리 백업의 어댑터 정보가 더 이상 맞지 않을 수 있습니다. 검증 오류가 나면 진행하지 마세요.
 
 ```powershell
-.\Snapshot.ps1 four
-.\Pair.ps1
+.\setup\Snapshot.ps1 four
+.\setup\Pair.ps1
 ```
 
 ### 3. 복제 시험과 저장
@@ -36,14 +36,14 @@
 사전검증 코드가 0일 때만 진행합니다. 다음 명령은 실제 화면 경로를 변경합니다.
 
 ```powershell
-.\Pair.ps1 -Trial
+.\setup\Pair.ps1 -Trial
 .\Layout.exe status
 ```
 
 화면이 정상이고 Windows 디스플레이 설정에서 두 그룹만 나타나며 주사율·배율까지 맞을 때 아래 명령을 실행합니다. 맞지 않으면 물리 모니터를 선택한 상태에서 복구 절차로 이동합니다.
 
 ```powershell
-.\Snapshot.ps1 paired
+.\setup\Snapshot.ps1 paired
 .\Layout.exe check-pair
 .\Layout.exe save-pair
 ```
@@ -67,10 +67,10 @@ GameCheck.exe는 기존 창을 추적합니다. 실행 후 Enter를 누르고 �
 그래픽 검사까지 하려면 새 PowerShell 7에서 아래처럼 실행합니다. 각 실행에 다른 기록명을 씁니다. 명령이 끝나기 전에 전환했다가 돌아오세요.
 
 ```powershell
-.\Watch.ps1 -Label run01 -Limit 120
-.\Compare.ps1 -Label run01
+.\tools\Watch.ps1 -Label run01 -Limit 120
+.\tools\Compare.ps1 -Label run01
 ```
 
 ## 복구
 
-리모컨으로 이 PC를 선택하고 두 실물 모니터가 연결된 것을 확인합니다. Restore.cmd를 실행하고 Y를 누르면 설치 전 물리 화면 두 대만 활성화하는 구성을 검증한 뒤 적용합니다. 물리 출력이 보인다면 장치 관리자에서 추가한 Virtual Display Driver만 사용 안 함으로 설정할 수도 있습니다. 그래픽카드 자체를 비활성화하지 마세요. 창 위치 기억과 최소화 설정은 원래 값으로 직접 돌립니다. 가상 모니터 전용 배율 및 Windows에 기록된 다른 모니터 조합의 이력은 남을 수 있습니다.
+리모컨으로 이 PC를 선택하고 두 실물 모니터가 연결된 것을 확인합니다. tools\Restore.cmd를 실행하고 Y를 누르면 설치 전 물리 화면 두 대만 활성화하는 구성을 검증한 뒤 적용합니다. 물리 출력이 보인다면 장치 관리자에서 추가한 Virtual Display Driver만 사용 안 함으로 설정할 수도 있습니다. 그래픽카드 자체를 비활성화하지 마세요. 창 위치 기억과 최소화 설정은 원래 값으로 직접 돌립니다. 가상 모니터 전용 배율 및 Windows에 기록된 다른 모니터 조합의 이력은 남을 수 있습니다.

@@ -1,6 +1,6 @@
 param([Parameter(Mandatory)][ValidateSet('physical','four','paired')][string]$Stage)
 $ErrorActionPreference='Stop'
-if(!('CCD' -as [type])){Add-Type -Path "$PSScriptRoot\CCD.cs"}
+if(!('CCD' -as [type])){Add-Type -Path "$PSScriptRoot\..\src\CCD.cs"}
 $c=[CCD]::Read()
 $v=$c.Views()
 $v|ForEach-Object ToString
@@ -21,7 +21,7 @@ foreach($x in $v){
  $width,$height,$left,$rate=if($main){2560,1440,0,165}else{1920,1080,-1920,60}
  if($x.Width -ne $width -or $x.Height -ne $height -or $x.X -ne $left -or $x.Y -ne 0 -or $x.Dpi -ne 96 -or !([math]::Abs($x.Hz-$rate) -lt 0.02)){throw '예제 모드와 일치하지 않습니다.'}
 }
-$folder=Join-Path $PSScriptRoot 'backup'
+$folder=Join-Path $PSScriptRoot '..\backup'
 [void][IO.Directory]::CreateDirectory($folder)
 $path=Join-Path $folder "$Stage.bin"
 $c.Backup($path)

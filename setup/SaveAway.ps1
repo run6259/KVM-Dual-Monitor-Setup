@@ -1,5 +1,5 @@
 $ErrorActionPreference='Stop'
-Add-Type -Path "$PSScriptRoot\..\CCD.cs","$PSScriptRoot\Scale.cs"
+Add-Type -Path "$PSScriptRoot\..\src\CCD.cs","$PSScriptRoot\..\src\Scale.cs"
 $root=(Resolve-Path "$PSScriptRoot\..\backup").Path
 $pair=[CCD]::Load("$root\paired.bin")
 $wanted=$pair.Views()|Where-Object ID -eq 'MTT1337'

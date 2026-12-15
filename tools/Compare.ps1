@@ -1,5 +1,6 @@
 param([ValidatePattern('^[A-Za-z0-9_-]{1,48}$')][string]$Label='switch1')
-$lines=Get-Content -LiteralPath "$PSScriptRoot\$Label.txt"
+[void][IO.Directory]::CreateDirectory("$PSScriptRoot\..\logs")
+$lines=Get-Content -LiteralPath "$PSScriptRoot\..\logs\$Label.txt"
 $old=$null
 foreach($line in $lines){
  if($line -match '^(\d+) WIN (.*)$'){

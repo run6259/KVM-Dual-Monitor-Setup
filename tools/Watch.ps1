@@ -1,14 +1,15 @@
 param([ValidatePattern('^[A-Za-z0-9_-]{1,48}$')][string]$Label="test",[int]$Limit=150)
+[void][IO.Directory]::CreateDirectory("$PSScriptRoot\..\logs")
 $ErrorActionPreference='Stop'
-Add-Type -Path "$PSScriptRoot\CCD.cs","$PSScriptRoot\Probe.cs","$PSScriptRoot\Fast.cs"
+Add-Type -Path "$PSScriptRoot\..\src\CCD.cs","$PSScriptRoot\..\src\Probe.cs","$PSScriptRoot\..\src\Fast.cs"
 $prev=[CCD]::SetThreadDpiAwarenessContext([IntPtr](-4))
-$file="$PSScriptRoot\$Label.txt"
+$file="$PSScriptRoot\..\logs\$Label.txt"
 $l=[IO.StreamWriter]::new($file,$false,[Text.Encoding]::UTF8)
 $l.AutoFlush=$true
 try{
  $one=[Probe]::new(2280)
  $two=[Probe]::new(-1780)
- $fast=[Fast]::new();$fast.Start("$PSScriptRoot\$Label-fast.txt");$timer=[Diagnostics.Stopwatch]::StartNew()
+ $fast=[Fast]::new();$fast.Start("$PSScriptRoot\..\logs\$Label-fast.txt");$timer=[Diagnostics.Stopwatch]::StartNew()
  $last=-1000;$gap=0;$away=0;$bad=0;$samples=0;$fail=0;$ret=0;$lastw=-1000;$next=0
  $l.WriteLine("시작 $(Get-Date -Format o)")
  while($timer.Elapsed.TotalSeconds -lt $Limit){

@@ -1,8 +1,8 @@
 param([switch]$Trial,[switch]$Reverse,[switch]$Extend,[int]$Method=0)
 $ErrorActionPreference='Stop'
-if(!('CCD' -as [type])){Add-Type -Path "$PSScriptRoot\CCD.cs"}
+if(!('CCD' -as [type])){Add-Type -Path "$PSScriptRoot\..\src\CCD.cs"}
 $orig=[CCD]::Read()
-$base=[CCD]::Load("$PSScriptRoot\backup\physical.bin")
+$base=[CCD]::Load("$PSScriptRoot\..\backup\physical.bin")
 $vs=$orig.Views()
 function Test-Pair($v){
  if($v.Count -ne 4 -or [CCD]::GetSystemMetrics(80) -ne 2){return $false}
@@ -14,7 +14,7 @@ function Test-Pair($v){
  return $true
 }
 if($vs.Count -ne 4 -or ($vs.ID -join ',') -ne 'SAC2750,SAME0B3,MTT1337,MTT1337' -or $vs[2].Target -ne 256 -or $vs[3].Target -ne 257 -or ($vs|Where-Object {$_.Flags -ne 9 -or !$_.Available}) -or $orig.Check($false,$false) -or $base.Check($false,$false)){throw '구성 확인 필요'}
-$next=[CCD]::Load("$PSScriptRoot\backup\four.bin")
+$next=[CCD]::Load("$PSScriptRoot\..\backup\four.bin")
 if(($next.Views().Adapter -join ',') -ne ($vs.Adapter -join ',')){throw '부팅 세션 변경'}
 for($i=0;$i -lt 2;$i++){
  $v=$next.Views()[2+($i -bxor [int]$Reverse.IsPresent)]
