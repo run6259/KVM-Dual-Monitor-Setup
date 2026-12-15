@@ -6,11 +6,11 @@ using System.Linq;
 using System.Runtime.InteropServices;
 
 // 설정 변경이나 GPU 브랜드에 의존하지 않는 두 번째 PC용 검사기
-class Inspect {
+public class Inspect {
  [DllImport("user32.dll",CharSet=CharSet.Unicode)]
  static extern bool GetMonitorInfo(IntPtr monitor, [In, Out] byte[] data);
  [DllImport("user32.dll")] static extern IntPtr MonitorFromPoint(CCD.PT p,int flags);
- static string Describe(CCD.View v){
+ public static string Describe(CCD.View v){
   var b=new byte[104];CCD.W(b,0,104);
   IntPtr h=MonitorFromPoint(new CCD.PT{x=v.X+1,y=v.Y+1},0);
   bool good=GetMonitorInfo(h,b);

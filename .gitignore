@@ -21,3 +21,6 @@ private/
 obj/
 bin/
 .env*
+__pycache__/
+*.pyc
+*.flag

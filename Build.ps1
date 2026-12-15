@@ -9,5 +9,7 @@ try{
  if($LASTEXITCODE){throw 'GameCheck 빌드 실패'}
  & $compiler /nologo /target:exe /platform:x64 /out:Inspect.exe src\CCD.cs src\Inspect.cs src\Fast.cs src\Probe.cs
  if($LASTEXITCODE){throw 'Inspect 빌드 실패'}
+ & $compiler /nologo /target:winexe /platform:x64 /out:WindowMap.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll src\CCD.cs src\WindowMap.cs
+ if($LASTEXITCODE){throw 'WindowMap 빌드 실패'}
  '빌드 완료. 디스플레이 설정은 변경하지 않았습니다.'
 }finally{Pop-Location}
